@@ -1,5 +1,3 @@
-import { Double } from "react-native/Libraries/Types/CodegenTypes";
-
 export interface Track {
   id: string;
   name: string;
@@ -12,13 +10,13 @@ export interface Track {
 }
 
 export interface AudioFeatures {
-  danceability: Double;
-  energy: Double;
-  valence: Double;
-  acousticness: Double;
-  instrumentalness: Double;
-  speechiness: Double;
-  tempo: Double;
+  danceability: number;
+  energy: number;
+  valence: number;
+  acousticness: number;
+  instrumentalness: number;
+  speechiness: number;
+  tempo: number;
   key: string;
   mode: number;
 }
