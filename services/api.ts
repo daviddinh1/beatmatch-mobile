@@ -12,8 +12,17 @@ const apiClient: AxiosInstance = axios.create({
 //configure backend routes
 export const api = {
   getSongs: async (): Promise<SongFeedResponse> => {
-    const response: AxiosResponse<SongFeedResponse> =
-      await apiClient.get("/songs/feed");
-    return response.data;
+    try {
+      const response: AxiosResponse<SongFeedResponse> =
+        await apiClient.get("/songs/feed");
+      return response.data;
+    } catch (error: any) {
+      //error for devs
+      console.error("API Call Failed:", error.response?.data || error.message);
+      //throw error for components
+      throw new Error(
+        error.response?.data?.message || "Could not load song feed.",
+      );
+    }
   },
 };
